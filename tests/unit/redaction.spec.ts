@@ -226,6 +226,23 @@ describe('DiiaLogger', () => {
                 },
                 expectedLogData: '{"receiverPhoneNumber":"38099******7"}',
             },
+            {
+                message: 'should redact remittance sender and recipient names without hiding the payment amount',
+                inputData: {
+                    recipients: [
+                        {
+                            sender_name_ua: 'Іван',
+                            sender_surname_ua: 'Петренко',
+                            sender_patronymic_ua: 'Іванович',
+                            recipient_name: 'Anna',
+                            recipient_surname: 'Smith',
+                            amount: 1000,
+                        },
+                    ],
+                },
+                expectedLogData:
+                    '{"recipients":[{"sender_name_ua":"[Redacted]","sender_surname_ua":"[Redacted]","sender_patronymic_ua":"[Redacted]","recipient_name":"[Redacted]","recipient_surname":"[Redacted]","amount":1000}]}',
+            },
         ]
 
         it.each(cases)('$message', async (params) => {
